@@ -126,14 +126,18 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .hero .shot img{object-position:75% 50%;transform-origin:var(--bx) var(--by);filter:brightness(1.2) saturate(.84) blur(0px);will-change:transform}
 .js .hero .shot img{animation:land 1.7s var(--out) both}
 @keyframes land{from{scale:1.12;filter:brightness(1.2) saturate(.84) blur(14px)}}
-.hero .shade{background:linear-gradient(rgba(14,9,6,.3),rgba(14,9,6,0) 24%,rgba(14,9,6,.08) 46%,rgba(14,9,6,.74) 72%,rgba(14,9,6,.9))}
+.hero .shade{background:linear-gradient(to top,rgba(14,9,6,.42),rgba(14,9,6,.38) 300px,rgba(14,9,6,0) 410px),linear-gradient(rgba(14,9,6,.3),rgba(14,9,6,0) 24%,rgba(14,9,6,.08) 46%,rgba(14,9,6,.74) 72%,rgba(14,9,6,.9))}
 .beam{position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 42%,rgba(255,190,110,.3) 50%,transparent 60%);mix-blend-mode:screen;animation:beam 9s ease-in-out infinite alternate}
 @keyframes beam{from{transform:translateX(-9%);opacity:.35}to{transform:translateX(9%);opacity:1}}
 #dust{position:absolute;inset:0;width:100%;height:100%}
 /* 창으로 든 햇빛이 번져 다음 장면이 된다 */
 .bloom{opacity:min(1,calc(var(--b,0)*5));background:radial-gradient(circle farthest-corner at var(--bx) var(--by),#FFFDF8 0,var(--paper) calc(var(--b,0)*36%),rgba(255,222,176,.9) calc(var(--b,0)*62%),rgba(255,170,90,0) calc(var(--b,0)*100%))}
 .hero .copy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding-block:26px 118px}
-.hero .say{margin-top:18px;color:#E9DED6}
+.hero .who{font-weight:800;font-size:1.2rem;line-height:1.3;letter-spacing:-.01em;color:var(--peach);margin-bottom:14px;text-shadow:0 1px 2px rgba(14,9,6,.5),0 0 16px rgba(14,9,6,.55)}
+.hero h1{font-size:clamp(2.2rem,10.9vw,5.2rem)}
+.hero h1 .ln{display:block}
+.hero h1 em{font-style:normal;color:#FF9D52}
+.hero .say{margin-top:16px;color:#F1E7DF;font-weight:700}
 .call{display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;width:fit-content;border-radius:24px}
 .night .call{background:linear-gradient(160deg,rgba(48,28,14,.66),rgba(30,17,9,.52))}
 .js .hero .call{animation:pop .95s .25s var(--spring) both}
@@ -413,8 +417,8 @@ html:not(.js) .fill{height:auto;padding:90px 0}
   <picture class="shot" id="heroShot"><img src="img/room-wide.jpg" alt="" fetchpriority="high"></picture>
   <i class="beam" aria-hidden="true"></i><canvas id="dust" aria-hidden="true"></canvas><i class="shade" aria-hidden="true"></i><i class="grain" aria-hidden="true"></i>
   <div class="wrap copy" data-see>
-    <div id="tilt"><div class="glass call"><div class="sheen"></div><div class="mark"><svg aria-hidden="true"><use href="#home"/></svg></div><p><b>오렌지복덕방</b><span>방금 통화가 끝났습니다</span></p></div></div>
-    <div><h1 data-w>전화 끊고 나니 더 궁금해지셨죠?</h1></div>
+    <div id="tilt"><div class="glass call"><div class="sheen"></div><div class="mark"><svg aria-hidden="true"><use href="#home"/></svg></div><p><b>오렌지복덕방 윤진목</b><span>방금 통화가 끝났습니다</span></p></div></div>
+    <div class="hook"><p class="who up">부동산 15년 · 두 딸 아빠</p><h1><span class="ln" data-w style="--d:.15s">도장 찍기 전에</span> <span class="ln"><em data-w style="--d:.42s">4가지만</em> <span data-w style="--d:.52s">보세요</span></span></h1><p class="say up" style="--d:.9s">보증금 · 집 상태 · 중개보수 · 연락</p></div>
   </div>
   <i class="bloom" aria-hidden="true"></i>
 </div></section>
@@ -532,7 +536,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
 </section>
 
 <section class="fill" id="fill"><div class="stick">
-  <div class="vows"><h2 class="vhead" id="vhead">걱정하신 네 가지,<br>이렇게 약속드립니다</h2><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>서류부터 봅니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>단점부터 말합니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>정해진 만큼만 받습니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>필요할 때만 연락합니다</p></div>
+  <div class="vows"><h2 class="vhead" id="vhead">걱정하신 4가지,<br>이렇게 약속드립니다</h2><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>서류부터 봅니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>단점부터 말합니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>정해진 만큼만 받습니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>필요할 때만 연락합니다</p></div>
   <div class="flood" aria-hidden="true"></div><svg class="seed" aria-hidden="true"><use href="#home"/></svg>
 </div></section>
 
