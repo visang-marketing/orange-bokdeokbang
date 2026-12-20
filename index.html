@@ -34,6 +34,12 @@ const INFO = {
 };
 /* ================================================= */
 document.documentElement.classList.add('js');
+/* 장면 길이의 기준 높이. 손가락으로 쓰는 기기에서는 폭이 바뀔 때만 다시 잰다(주소창·도구 막대가 오르내리는 것은 무시). */
+(function () {
+  var d = document.documentElement, w = 0, touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches;
+  function fit() { if (!innerHeight || (touch && innerWidth === w)) return; w = innerWidth; d.style.setProperty('--vh', innerHeight / 100 + 'px'); }
+  fit(); addEventListener('resize', fit); addEventListener('pageshow', fit);
+})();
 </script>
 <style>
 @font-face{font-family:Freesentation;font-weight:500;font-display:swap;src:url(font/F5.woff2) format("woff2")}
@@ -45,22 +51,24 @@ document.documentElement.classList.add('js');
 @font-face{font-family:FreesentationAll;font-weight:800;font-display:swap;src:url(font/K8.woff2) format("woff2")}
 @font-face{font-family:FreesentationAll;font-weight:900;font-display:swap;src:url(font/K9.woff2) format("woff2")}
 :root{
-  --ink:#17161A;--soft:#5A565E;--night:#121114;--night-soft:#B5AFB3;
+  --ink:#17161A;--soft:#47434B;--night:#121114;--night-soft:#D3CDD1;
   --orange:#FF7A1A;--deep:#C84700;--peach:#FFC59C;--paper:#FFFDFA;
   --out:cubic-bezier(.22,1,.36,1);--cam:cubic-bezier(.33,0,.12,1);--in:cubic-bezier(.55,0,.9,.4);
   --spring:cubic-bezier(.34,1.5,.64,1);
+  --vh:1vh;
 }
+@supports(height:1svh){:root{--vh:1svh}}
 @supports(transition-timing-function:linear(0,1)){:root{--spring:linear(0,.3 8%,.92 20%,1.15 30%,1.17 35%,1.04 48%,.975 60%,.995 74%,1)}}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{font:500 17.5px/1.62 Freesentation,FreesentationAll,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.012em;color:var(--ink);background:#F2F1EF;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+body{font:500 18.5px/1.62 Freesentation,FreesentationAll,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;letter-spacing:-.012em;color:var(--ink);background:#F2F1EF;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
 ::selection{background:var(--orange);color:var(--ink)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
 h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.16;text-wrap:balance}
 h1{font-size:clamp(2.85rem,12.4vw,5.8rem)}
 h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
-.say{font-size:clamp(1.12rem,4.7vw,1.34rem);line-height:1.58;max-width:27em;color:var(--soft);text-wrap:pretty}
+.say{font-size:clamp(1.24rem,5.3vw,1.44rem);line-height:1.6;max-width:27em;color:var(--soft);text-wrap:pretty}
 .turn{font-size:clamp(1.58rem,6.6vw,2.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.28;text-wrap:balance}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .blank{color:var(--deep);border-bottom:1px dashed}
@@ -70,7 +78,7 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .light{background:linear-gradient(var(--paper),#FAF9F7 45%,#F2F1EF)}
 .night{background:var(--night);color:#fff}
 .night .say{color:var(--night-soft)}
-.pad{padding-block:clamp(110px,18vh,190px)}
+.pad{padding-block:clamp(104px,calc(var(--vh)*17),180px)}
 
 /* 장면이 시작될 때 뒤에서 퍼지고, 그 뒤로 계속 일렁이는 빛 */
 .aura{position:absolute;inset:-12%;pointer-events:none}
@@ -86,7 +94,7 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 @keyframes drift{from{transform:translate(var(--x),var(--y)) scale(.94) rotate(-6deg)}to{transform:translate(calc(var(--x) + 5%),calc(var(--y) - 5%)) scale(1.08) rotate(6deg)}}
 
 /* 유리 */
-.glass{position:relative;border-radius:28px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.46));-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 2px 0 #fff,0 30px 60px -18px rgba(60,40,30,.26)}
+.glass{position:relative;border-radius:28px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.46));-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:inset 0 2px 0 #fff,0 30px 60px -18px rgba(34,32,36,.24)}
 .night .glass{border-color:rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 34px 70px -20px rgba(0,0,0,.7)}
 .sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .sheen::after{content:"";position:absolute;inset:-30% auto -30% -45%;width:32%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(16deg)}
@@ -113,7 +121,7 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .shot{overflow:hidden}.shot img{object-fit:cover}
 .shade,.grain,.bloom{position:absolute;inset:0;pointer-events:none}
 .grain{opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero{height:165svh;--bx:76%;--by:25%}
+.hero{height:calc(var(--vh)*165);--bx:76%;--by:25%}
 .hero .stick{display:grid}
 .hero .shot img{object-position:75% 50%;transform-origin:var(--bx) var(--by);filter:brightness(1.2) saturate(.84) blur(0px);will-change:transform}
 .js .hero .shot img{animation:land 1.7s var(--out) both}
@@ -133,10 +141,10 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .mark{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(155deg,#FFA24F,#FF6A0A);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -6px 12px rgba(190,60,0,.35)}
 .mark svg{width:33px;height:33px;fill:none;stroke:#fff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .call p{line-height:1.35}.call b{display:block;font-size:1.14rem;font-weight:800}
-.call span{font-size:.96rem;color:#EFE4DC}
+.call span{font-size:1.06rem;color:#EFE4DC}
 
 /* 2 가장 */
-.family{padding-block:clamp(54px,9vh,120px) clamp(100px,16vh,180px)}
+.family{padding-block:clamp(54px,calc(var(--vh)*9),120px) clamp(100px,calc(var(--vh)*16),180px)}
 .family .wrap{position:relative;display:grid;gap:30px}
 .photo{aspect-ratio:3/4;width:100%;max-width:460px;border-radius:30px;overflow:hidden;display:grid;place-items:end start;padding:26px}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -155,18 +163,20 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .id dt{color:var(--soft)}.id dd{font-weight:700;font-variant-numeric:tabular-nums}
 
 /* 3 보증금 */
-.pin{height:270svh}
-.stick{position:sticky;top:0;height:100svh;overflow:hidden}
-.deposit{height:260svh}
+.pin{height:calc(var(--vh)*240)}
+.stick{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+/* 창이 처음보다 훨씬 커져도 고정 화면이 장면 밖으로 넘치지 않게 */
+.hero,.pin,.deposit,.fill{min-height:100vh;min-height:100dvh}
+.deposit{height:calc(var(--vh)*235)}
 .deposit .stick{display:grid;align-content:center;padding-bottom:84px}
-.deposit .wrap{position:relative;display:grid;gap:clamp(20px,3.6vh,40px)}
+.deposit .wrap{position:relative;display:grid;gap:clamp(16px,calc(var(--vh)*3),36px)}
 .deposit .shot img{will-change:transform;filter:blur(0px);transition:filter 1.2s var(--cam)}
 .deposit.near .shot img{filter:blur(5px)}
 .deposit .shade{background:linear-gradient(rgba(14,9,6,.7),rgba(14,9,6,.22) 45%,rgba(14,9,6,.86) 76%)}
 .paper{padding:22px 22px 10px;transform-origin:50% 60%;will-change:transform;overflow:hidden}
 .deposit .paper{--soft:#3F3A40;color:var(--ink);border-color:rgba(255,255,255,.9);background:linear-gradient(160deg,rgba(255,252,249,.9),rgba(255,240,228,.74));box-shadow:inset 0 2px 0 #fff,0 40px 80px -20px rgba(0,0,0,.75)}
 .paper header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:1.18rem;padding-bottom:14px}
-.paper header small{font-weight:500;font-size:.9rem;color:var(--soft)}
+.paper header small{font-weight:500;font-size:1rem;color:var(--soft)}
 .row{position:relative;display:grid;grid-template-columns:4.2em 1fr 30px;gap:12px;align-items:center;padding:17px 0;border-top:1px solid rgba(40,20,10,.13);transform:scale(calc(1 + var(--a,0)*.025))}
 .row b{font-weight:800}
 .row span{color:var(--soft);line-height:1.45}
@@ -199,8 +209,8 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .from{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:18px}
 .from p{display:grid;line-height:1.35}
 .from b{font-weight:700}
-.from span,.from small{font-size:.92rem;color:var(--night-soft)}
-.face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.08rem;color:#fff;background:linear-gradient(155deg,#FFA24F,#FF6A0A)}
+.from span,.from small{font-size:1.03rem;color:var(--night-soft)}
+.face{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.08rem;color:#2A1203;background:linear-gradient(155deg,#FFA24F,#FF6A0A)}
 .face svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .dots i{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-left:3px;animation:dot 1s infinite both}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
@@ -218,15 +228,15 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .sep{display:block;line-height:1;overflow:hidden;max-width:.4em;transition:max-width .45s var(--out),opacity .3s}
 .dg.off,.sep.off{max-width:0;opacity:0}
 .sum small{font-size:.32em;font-weight:800;margin:0 0 .2em .14em}
-.slide label{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem}
-.slide output{font-weight:800;font-variant-numeric:tabular-nums}
+.slide label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:1.22rem}
+.slide output{font-weight:800;font-size:1.34rem;font-variant-numeric:tabular-nums}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:none;cursor:pointer;display:block}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--orange) var(--v,30%),rgba(40,20,10,.14) var(--v,30%))}
 input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--orange) var(--v,30%),rgba(40,20,10,.14) var(--v,30%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:12px;background:linear-gradient(#fff,#FFF1E6);border:1px solid #fff;box-shadow:0 7px 16px -3px rgba(120,50,0,.45),inset 0 -3px 6px rgba(255,140,60,.25);transition:transform .3s var(--spring)}
 input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:12px;background:#fff;border:1px solid #fff;box-shadow:0 7px 16px -3px rgba(120,50,0,.45)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
-.note{font-size:.95rem;color:var(--soft);line-height:1.55}
+.note{font-size:1.06rem;color:var(--soft);line-height:1.55}
 
 /* 7 잦은 연락: 알림이 사라지고 하나만 남는다 */
 .calls .wrap{position:relative;display:grid;gap:34px}
@@ -234,11 +244,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 .alert{border-radius:22px;padding:12px 18px 12px 12px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;overflow:hidden;max-height:90px}
 .alert p{display:grid;line-height:1.36}
 .alert b{font-weight:700}
-.alert small{color:var(--night-soft);font-size:.88rem}
-.alert .face{width:42px;height:42px;background:linear-gradient(150deg,#8E8A93,#57535D)}
+.alert small{color:var(--night-soft);font-size:1rem}
+.alert .face{width:42px;height:42px;color:#fff;background:linear-gradient(150deg,#8E8A93,#57535D)}
 .alert.keep{margin-bottom:0;padding:16px 20px 16px 14px;max-height:110px;background:linear-gradient(155deg,#FFA24F,#FF7414);color:var(--ink);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 30px 60px -22px rgba(0,0,0,.75)}
 .alert.keep b{font-size:1.08rem}
-.calls.pad{padding-bottom:clamp(80px,11vh,140px)}
+.calls.pad{padding-bottom:clamp(80px,calc(var(--vh)*11),140px)}
 .alert.keep small{color:#43210A}
 .alert.keep .face{background:#fff;color:var(--deep)}
 .gone{display:none}
@@ -249,10 +259,12 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 @keyframes settle{to{transform:scale(1.05)}}
 
 /* 8 약속 넷이 집 하나로 모여 화면을 채운다 */
-.fill{height:240svh;background:linear-gradient(#F2F1EF,#FAF9F7)}
+.fill{height:calc(var(--vh)*235);background:linear-gradient(#F2F1EF,#FAF9F7)}
 .fill .stick{display:grid;place-items:center}
 .vows{position:relative;display:grid;gap:.34em;font-size:clamp(1.75rem,7.6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.25}
 .vows p{display:flex;align-items:center;gap:.42em}
+.vhead{position:absolute;left:0;bottom:100%;width:max-content;max-width:calc(100vw - 40px);margin-bottom:1.05em;font-size:.84em;line-height:1.3;color:#B33F00}
+.js .vhead{opacity:var(--a,1);transform:translateY(calc((1 - var(--a,1))*22px))}
 .vows svg{flex:none;width:.8em;height:.8em;fill:none;stroke:var(--deep);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:calc(30*(1 - var(--k,1)))}
 .js .vows p{opacity:var(--a,1);transform:translateY(calc((1 - var(--a,1))*26px + var(--gy,0em))) scale(var(--gs,1));filter:blur(calc((1 - var(--a,1))*10px))}
 .js .fill .flood{position:absolute;inset:0;background:var(--orange);clip-path:inset(calc((50% - 48px*var(--p,1))*(1 - var(--f,1))) calc((50% - 48px*var(--p,1))*(1 - var(--f,1))) round calc(27px*(1 - var(--f,1))))}
@@ -264,26 +276,38 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
 .ask .say,.ask .note{color:#3A1B05}
 .ask h2+.say{margin-top:18px}
 fieldset{border:0;padding:0;margin-top:34px}
-legend{font-weight:700;padding:0;margin-bottom:4px;color:#3A1B05}
-.pick{display:flex;flex-wrap:wrap;gap:0 24px}
-.pick label{position:relative;cursor:pointer;font-size:clamp(1.9rem,8.2vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.25;padding:7px 0}
+legend{padding:0;margin-bottom:14px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{position:relative;cursor:pointer}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.pick span{display:block;color:rgba(23,22,26,.8);background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 5px no-repeat;transition:background-size .55s var(--out),color .3s}
-.pick label:hover span{color:var(--ink)}
-.pick input:checked+span{color:var(--ink);background-size:100% 5px}
-.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
-.pick.who{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 36px}
-.pick.mode label{font-size:clamp(1.3rem,5.6vw,1.6rem);padding:9px 0}
-.pick.mode span{background-size:0 3px}
-.pick.mode input:checked+span{background-size:100% 3px}
-.pick.mode span{color:rgba(23,22,26,.5)}
+.pick span{display:flex;align-items:center;justify-content:center;gap:.4em;min-height:66px;padding:10px 12px;border-radius:20px;text-align:center;font-weight:800;font-size:clamp(1.34rem,5.8vw,1.6rem);letter-spacing:-.02em;line-height:1.2;color:var(--ink);background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 2px rgba(23,22,26,.55);transition:background .25s,color .25s,box-shadow .25s,transform .45s var(--spring)}
+.pick label:active span{transform:scale(.96)}
+.pick input:checked+span{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.pick input:checked+span::before{content:"";flex:none;width:.6em;height:.32em;border:solid var(--orange);border-width:0 0 .17em .17em;transform:translateY(-.1em) rotate(-45deg)}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.pick.mode span{min-height:58px;font-size:1.26rem;background:rgba(23,22,26,.05);box-shadow:inset 0 0 0 2px rgba(23,22,26,.4)}
+.pick.mode input:checked+span{background:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+/* 순번: 걱정 넷, 보내는 순서 둘 */
+.no{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.01em;line-height:1.2;color:var(--peach)}
+.no b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--ink);font-size:1.2rem;font-variant-numeric:tabular-nums}
+.light .no{color:#B33F00}
+.ask .no{color:var(--ink)}.ask .no b{background:var(--ink);color:#fff}
+.qh{display:grid;gap:14px}
+/* 답에는 확인 표시. 약속 장면의 네 줄과 같은 표시다 */
+.yes{display:grid;grid-template-columns:auto 1fr;gap:.4em}
+.yes svg{width:.92em;height:.92em;margin-top:.2em;fill:none;stroke:var(--orange);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.light .yes svg{stroke:var(--deep)}
+/* 미는 막대가 어려운 분을 위한 빼기·더하기 */
+.step{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;margin-top:6px}
+.step button{width:52px;height:52px;border:0;border-radius:16px;padding:0;font:inherit;font-weight:800;font-size:1.7rem;line-height:1;color:var(--ink);background:rgba(23,22,26,.06);box-shadow:inset 0 0 0 2px rgba(23,22,26,.4);cursor:pointer;transition:transform .45s var(--spring),background .2s}
+.step button:active{transform:scale(.9);background:rgba(23,22,26,.14)}
 .guide{margin-top:46px;padding-top:26px;border-top:2px solid var(--ink);display:grid;gap:12px}
 .guide .turn{font-size:clamp(1.5rem,6.3vw,2.1rem)}
 .does{list-style:none;padding:0;margin:8px 0 0}
 .does li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:13px 0;border-top:1px solid rgba(23,22,26,.22);font-weight:700;line-height:1.45}
 .does svg{width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .tip{padding:14px 0;border-block:1px solid rgba(23,22,26,.22);color:#3A1B05;line-height:1.55}
-.tip b{display:block;color:var(--ink);font-size:.95rem}
+.tip b{display:block;color:var(--ink);font-size:1.06rem}
 .js .guide.swap>*{animation:rise .6s var(--out) both}
 .js .guide.swap>:nth-child(2){animation-delay:.05s}.js .guide.swap>:nth-child(3){animation-delay:.1s}.js .guide.swap>:nth-child(4){animation-delay:.15s}
 @keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
@@ -294,23 +318,23 @@ legend{font-weight:700;padding:0;margin-bottom:4px;color:#3A1B05}
 .send{margin-top:26px;border-radius:28px;background:var(--ink);color:#fff;padding:18px 18px 18px;box-shadow:0 36px 60px -26px rgba(96,32,0,.7)}
 .send .from{margin-bottom:16px}
 .send .face{background:#fff;color:var(--deep)}
-#msg{font-size:1.22rem;font-weight:700;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+#msg{font-size:1.32rem;font-weight:700;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .js #msg.swap{animation:rise .6s var(--out) both}
 .send .when{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16)}
-.send .when p{font-size:.92rem;color:var(--night-soft)}
-.send .pick{gap:0 22px}
-.send .pick label{font-size:1.16rem;font-weight:700;line-height:1.3;padding:10px 0}
-.send .pick span{color:rgba(255,255,255,.7);background-image:linear-gradient(var(--orange),var(--orange));background-size:0 3px}
-.send .pick label:hover span{color:#fff}
-.send .pick input:checked+span{color:#fff;background-size:100% 3px}
+.send .when p{font-size:1.06rem;color:var(--night-soft);margin-bottom:10px}
+.send .pick{grid-template-columns:repeat(3,1fr);gap:8px}
+.send .pick span{min-height:54px;padding:8px 4px;border-radius:16px;font-size:1.12rem;font-weight:700;color:#fff;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.send .pick input:checked+span{background:var(--orange);color:var(--ink);box-shadow:none}
+.send .pick input:checked+span::before{content:none}
 .send .pick input:focus-visible+span{outline-color:#fff}
-.send .hint{margin-top:12px;font-size:.92rem;line-height:1.45;color:var(--night-soft)}
-.field{display:grid;gap:1px;margin-top:8px}
-.field span{font-size:.92rem;color:var(--night-soft)}
-.field input{font:inherit;font-weight:700;font-size:1.08rem;color:#fff;background:none;border:0;border-bottom:1.5px solid rgba(255,255,255,.28);border-radius:0;padding:7px 0 9px;width:100%;outline:0;transition:border-color .3s}
-.field input::placeholder{color:rgba(255,255,255,.52);font-weight:500}
+.send>.no{color:#fff;margin-bottom:16px}.send>.no b{background:var(--orange);color:var(--ink)}
+.send .hint{margin-top:12px;font-size:1.06rem;line-height:1.45;color:var(--night-soft)}
+.field{display:grid;gap:2px;margin-top:16px}
+.field span{font-size:1.06rem;color:var(--night-soft)}
+.field input{font:inherit;font-weight:700;font-size:1.2rem;color:#fff;background:none;border:0;border-bottom:1.5px solid rgba(255,255,255,.28);border-radius:0;padding:7px 0 9px;width:100%;outline:0;transition:border-color .3s}
+.field input::placeholder{color:rgba(255,255,255,.6);font-weight:500}
 .field input:focus{border-color:var(--orange)}
-.send .go{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:20px}
+.send .go{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:22px}
 .send .btn{background:var(--orange);color:var(--ink)}.send .btn:hover{background:#FF8E3C}
 .send .btn.clear{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.send .btn.clear:hover{background:rgba(255,255,255,.2)}
 .direct{margin-top:46px}
@@ -318,12 +342,12 @@ legend{font-weight:700;padding:0;margin-bottom:4px;color:#3A1B05}
 .again:active{transform:scale(.97)}
 .again span{color:#43260F}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.btn{font:inherit;font-weight:700;font-size:1.12rem;border:0;cursor:pointer;text-decoration:none;min-height:60px;padding:14px 26px;border-radius:19px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;transition:transform .45s var(--spring),background .2s}
+.btn{font:inherit;font-weight:800;font-size:1.26rem;border:0;cursor:pointer;text-decoration:none;min-height:64px;padding:14px 26px;border-radius:19px;display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;transition:transform .45s var(--spring),background .2s}
 .btn:hover{background:#2C2930}.btn:active{transform:scale(.95)}
 .btn.clear{background:rgba(255,255,255,.5);color:var(--ink);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75)}
 .btn.clear:hover{background:rgba(255,255,255,.68)}
 .tel{display:block;width:fit-content;color:inherit;text-decoration:none;font-size:clamp(2.7rem,12.2vw,6rem);font-weight:900;letter-spacing:-.025em;line-height:1.1;margin-top:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
-footer{background:var(--night);color:var(--night-soft);padding:48px 0 64px;font-size:1rem;line-height:1.8}
+footer{background:var(--night);color:var(--night-soft);padding:48px 0 64px;font-size:1.06rem;line-height:1.8}
 footer .wrap{display:grid;gap:22px}
 footer b{color:#fff;font-size:1.14rem;font-weight:700}
 footer a{color:#fff;text-underline-offset:4px;display:inline-block;padding:9px 0}
@@ -332,14 +356,14 @@ footer .blank{color:var(--peach)}
 /* 늘 떠 있는 버튼 */
 .bar{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));width:min(430px,100% - 28px);transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:26px;transition:transform .6s var(--cam),opacity .4s}
 .bar.off{transform:translate(-50%,150%);opacity:0;visibility:hidden}
-.bar .btn{min-height:54px;padding:10px;white-space:nowrap}
+.bar .btn{min-height:58px;padding:10px;white-space:nowrap}
 .bar .btn:first-child{background:var(--orange);color:var(--ink)}
 .toast{position:fixed;z-index:10;left:50%;bottom:108px;transform:translate(-50%,20px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:13px 20px;border-radius:15px;transition:.4s var(--out);width:max-content;max-width:calc(100% - 40px)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 @media(max-width:859px){.years .txt{width:100%;padding:44px 24px 124px;background:linear-gradient(rgba(245,244,242,0),#F5F4F2 52px)}}
 @media(min-width:860px){
-  body{font-size:18.5px}
+  body{font-size:19.5px}
   .hero{--bx:74%;--by:24%}
   .hero .shade{background:linear-gradient(90deg,rgba(14,9,6,.82),rgba(14,9,6,.35) 52%,transparent 78%),linear-gradient(transparent 70%,rgba(14,9,6,.6))}
   .hero .copy{padding-block:44px 130px}.hero h1{max-width:8.6em}
@@ -349,7 +373,7 @@ footer .blank{color:var(--peach)}
   .deposit .shade{background:linear-gradient(90deg,rgba(14,9,6,.88),rgba(14,9,6,.12))}
   .deposit .wrap{grid-template-columns:1fr 1.05fr;gap:26px 72px;align-items:center}
   .deposit .stick{padding-bottom:0}
-  .deposit h2{align-self:end}.deposit .ans{align-self:start}.fix{gap:14px}
+  .deposit .qh{align-self:end}.deposit .ans{align-self:start}.fix{gap:14px}
   .paper{grid-column:2;grid-row:1/3;padding:34px 34px 16px}
   .row{padding:27px 0;font-size:1.12rem}.row::before{inset:0 -34px}
   .years{--cy:50%}
@@ -374,7 +398,10 @@ html:not(.js) .fill{height:auto;padding:90px 0}
   .js .deposit .ans>*{grid-area:auto}.js .deposit .ans{gap:14px}
   .js .deposit .fix,.js .deposit .feel{opacity:1!important;transform:none!important;filter:none!important}
   .fill .stick{height:auto;padding:90px 0}
+  .deposit .stick{height:auto;min-height:100vh;min-height:100dvh;padding-block:64px 108px}
   .js .vows p{opacity:1;transform:none;filter:none}
+  .vhead{position:static;margin-bottom:.7em;opacity:1!important;transform:none!important}
+  .fill{min-height:0}
 }
 </style>
 </head>
@@ -416,7 +443,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
   <div class="stick">
     <picture class="shot" id="deskShot"><img src="img/desk.jpg" alt="" loading="lazy"></picture><i class="shade" aria-hidden="true"></i>
     <div class="wrap" data-see>
-      <h2 data-w>보증금 떼이면 어떡해요?</h2>
+      <div class="qh"><p class="no up"><b>1</b>보증금 걱정</p><h2 data-w>보증금 떼이면 어떡해요?</h2></div>
       <div class="glass paper" id="paper"><div class="sheen"></div>
         <header>등기부등본<small>예시</small></header>
         <div class="row"><b>표제부</b><span>어떤 집인지</span><svg aria-hidden="true"><use href="#ok"/></svg></div>
@@ -427,7 +454,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
       <div class="ans">
         <p class="say feel up" style="--d:.45s">큰돈이 걸린 일입니다. 걱정하시는 게 당연합니다.</p>
         <div class="fix">
-          <p class="turn">그래서 집보다 서류를 먼저 봅니다</p>
+          <p class="turn yes"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>그래서 집보다 서류를 먼저 봅니다</p>
           <p class="say">등기부등본을 같이 열고 집주인 신분증까지 확인한 다음에 도장을 찍습니다.</p>
         </div>
       </div>
@@ -450,7 +477,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
   <picture class="shot"><source media="(min-width:860px)" srcset="img/room-wide.jpg"><img src="img/room-tall.jpg" alt="" loading="lazy"></picture><i class="shade" aria-hidden="true"></i>
   <div class="wrap">
     <div class="txts" data-see>
-      <h2 data-w>안 좋은 점은 말 안 해 주죠?</h2>
+      <div class="qh"><p class="no up"><b>2</b>집 상태 걱정</p><h2 data-w>안 좋은 점은 말 안 해 주죠?</h2></div>
       <p class="say up" style="--d:.4s">사진은 밝았는데 가 보니 어두운 집. 한 번쯤 겪어 보셨을 겁니다.</p>
     </div>
     <div class="txts" data-see id="memo">
@@ -459,7 +486,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
         <p class="sr">오후에는 해가 잘 안 들어요. 대신 역이 가까워요. 그래도 보시겠어요?</p>
         <p class="type" id="type" aria-hidden="true">오후에는 해가 잘 안 들어요. 대신 역이 가까워요. 그래도 보시겠어요?</p>
       </div>
-      <p class="turn up" style="--d:.25s">저는 단점부터 말씀드립니다</p>
+      <p class="turn up yes" style="--d:.25s"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>저는 단점부터 말씀드립니다</p>
       <p class="say up" style="--d:.35s">알고 가시면 헛걸음이 줄어듭니다. 단점을 듣고도 마음이 가면 그 집이 맞는 집입니다.</p>
     </div>
   </div>
@@ -469,17 +496,17 @@ html:not(.js) .fill{height:auto;padding:90px 0}
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="txts" data-see>
-      <h2 data-w>중개보수 더 부르는 거 아니에요?</h2>
+      <div class="qh"><p class="no up"><b>3</b>중개보수 걱정</p><h2 data-w>중개보수 더 부르는 거 아니에요?</h2></div>
       <p class="say up" style="--d:.4s">얼마가 맞는 금액인지 모르면 불안하죠.</p>
-      <p class="turn up" style="--d:.5s">중개보수에는 법으로 정한 상한이 있습니다</p>
-      <p class="say up" style="--d:.6s">금액을 직접 움직여 보세요. 여기 나온 금액을 넘겨 받지 않습니다.</p>
+      <p class="turn up yes" style="--d:.5s"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>중개보수에는 법으로 정한 상한이 있습니다</p>
+      <p class="say up" style="--d:.6s">아래에서 금액을 맞춰 보세요. 여기 나온 금액을 넘겨 받지 않습니다.</p>
     </div>
     <div class="calc up" data-see id="calc">
       <div class="pick mode" role="radiogroup" aria-label="거래 종류"><label><input type="radio" name="mode" value="rent" checked><span>월세·전세</span></label><label><input type="radio" name="mode" value="buy"><span>매매</span></label></div>
       <div><p class="note">법으로 정한 상한</p><p class="sum"><span class="sr" id="fee" aria-live="polite"></span><span id="odo" aria-hidden="true" style="display:contents"></span><small aria-hidden="true">원</small></p></div>
-      <div class="slide" id="sDep"><label for="dep">보증금<output id="depO">1,000만원</output></label><input type="range" id="dep" min="0" max="20000" step="100" value="1000"></div>
-      <div class="slide" id="sRent"><label for="rent">월세<output id="rentO">50만원</output></label><input type="range" id="rent" min="0" max="200" step="5" value="50"></div>
-      <div class="slide" id="sPrice" hidden><label for="price">매매가<output id="priceO">3억원</output></label><input type="range" id="price" min="5000" max="150000" step="500" value="30000"></div>
+      <div class="slide" id="sDep"><label for="dep">보증금<output id="depO">1,000만원</output></label><div class="step"><button type="button" data-step="-1" aria-label="보증금 줄이기">−</button><input type="range" id="dep" min="0" max="20000" step="100" value="1000"><button type="button" data-step="1" aria-label="보증금 늘리기">+</button></div></div>
+      <div class="slide" id="sRent"><label for="rent">월세<output id="rentO">50만원</output></label><div class="step"><button type="button" data-step="-1" aria-label="월세 줄이기">−</button><input type="range" id="rent" min="0" max="200" step="5" value="50"><button type="button" data-step="1" aria-label="월세 늘리기">+</button></div></div>
+      <div class="slide" id="sPrice" hidden><label for="price">매매가<output id="priceO">3억원</output></label><div class="step"><button type="button" data-step="-1" aria-label="매매가 줄이기">−</button><input type="range" id="price" min="5000" max="150000" step="500" value="30000"><button type="button" data-step="1" aria-label="매매가 늘리기">+</button></div></div>
       <p class="note">부산광역시 주택 중개보수 요율표 기준이고 부가세는 따로입니다. 오피스텔과 상가는 요율이 다릅니다. 정확한 금액은 계약 전에 알려 드립니다.</p>
     </div>
   </div>
@@ -489,9 +516,9 @@ html:not(.js) .fill{height:auto;padding:90px 0}
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="txts" data-see>
-      <h2 data-w>한번 물어보면 계속 전화 오죠?</h2>
+      <div class="qh"><p class="no up"><b>4</b>연락 걱정</p><h2 data-w>한번 물어보면 계속 전화 오죠?</h2></div>
       <p class="say up" style="--d:.4s">그게 싫어서 문의를 미루는 분이 많습니다.</p>
-      <p class="turn up" style="--d:.5s">조건에 맞는 집이 나왔을 때만 연락드립니다</p>
+      <p class="turn up yes" style="--d:.5s"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>조건에 맞는 집이 나왔을 때만 연락드립니다</p>
       <p class="say up" style="--d:.6s">그만 보내라고 하시면 바로 멈추겠습니다.</p>
     </div>
     <div class="stack" aria-hidden="true" data-see>
@@ -505,7 +532,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
 </section>
 
 <section class="fill" id="fill"><div class="stick">
-  <div class="vows"><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>서류부터 봅니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>단점부터 말합니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>정해진 만큼만 받습니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>필요할 때만 연락합니다</p></div>
+  <div class="vows"><h2 class="vhead" id="vhead">걱정하신 네 가지,<br>이렇게 약속드립니다</h2><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>서류부터 봅니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>단점부터 말합니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>정해진 만큼만 받습니다</p><p><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ok"/></svg>필요할 때만 연락합니다</p></div>
   <div class="flood" aria-hidden="true"></div><svg class="seed" aria-hidden="true"><use href="#home"/></svg>
 </div></section>
 
@@ -517,7 +544,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
     </div>
     <form id="form">
       <div class="col">
-        <fieldset><legend>지금 하시려는 일</legend><div class="pick who">
+        <fieldset><legend><span class="no"><b>1</b>하시려는 일을 눌러 주세요</span></legend><div class="pick who">
           <label><input type="radio" name="who" value="rent" checked><span>월세·전세</span></label>
           <label><input type="radio" name="who" value="buy"><span>집 사기</span></label>
           <label><input type="radio" name="who" value="sell"><span>집 팔기</span></label>
@@ -536,6 +563,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
       </div>
       <div class="col">
         <div class="send">
+          <p class="no"><b>2</b>이 문자를 그대로 보내시면 됩니다</p>
           <div class="from"><i class="face" data-face aria-hidden="true">윤</i><p><b>오렌지복덕방 <span data-info="이름">윤진목</span></b><span>받는 사람</span></p><small>문자</small></div>
           <p id="msg" aria-live="polite">월세·전세 집을 구하고 있습니다.
 연락 부탁드립니다.</p>
@@ -546,7 +574,7 @@ html:not(.js) .fill{height:auto;padding:90px 0}
           </div></div>
           <label class="field"><span><span id="l0">예산과 이사 날짜</span> (선택)</span><input id="f0" type="text" autocomplete="off" enterkeyhint="done" placeholder="예: 보증금 1,000 / 월세 50, 3월 말"></label>
           <div class="go"><a class="btn" id="sms" href="#ask">문자 보내기</a><button class="btn clear" type="button" id="copy">복사</button></div>
-          <p class="hint">누르면 문자 앱이 열립니다. 보내기 전에 고칠 수 있습니다.</p>
+          <p class="hint">누르면 문자 화면이 열립니다. 거기서 고쳐서 보내셔도 됩니다.</p>
         </div>
         <div class="direct">
           <a class="glass call again" data-tel href="tel:01079797966"><span class="mark"><svg aria-hidden="true"><use href="#home"/></svg></span><p><b>전화로 말씀하셔도 됩니다</b><span><span data-info="영업시간">매일 09:00~20:00</span>에 받습니다</span></p></a>
@@ -634,6 +662,7 @@ function calc() {
   seps.forEach((e, j) => e.classList.toggle('off', s[j * 3 + (N - 1) % 3] === ' '));
   clearTimeout(tell); tell = setTimeout(() => $('#fee').textContent = n.toLocaleString('ko-KR') + '원', 350);
 }
+$$('.step button').forEach(b => b.onclick = () => { const r = b.parentNode.querySelector('input'); b.dataset.step > 0 ? r.stepUp() : r.stepDown(); calc(); });
 $('#dep').oninput = $('#rent').oninput = $('#price').oninput = calc; $$('[name=mode]').forEach(e => e.onchange = calc); calc();
 $$('[data-see]').forEach(e => seen.observe(e));
 
@@ -674,11 +703,20 @@ $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(bod
 
 /* 나이테 열다섯 줄 */
 const cv = $('#rings'), cx = cv.getContext('2d'); let W = 0, H = 0;
-function size() { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
+let ry = .37;
+function size() {
+  const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  /* 나이테 중심: 낮은 화면에서는 숫자가 아래 글에 가리지 않는 높이까지 올린다 */
+  ry = innerWidth >= 860 ? .5 : clamp((H - $('.years .txt').offsetHeight + 16 - $('#count').offsetHeight * .42) / H, .2, .37);
+  $('#years').style.setProperty('--cy', (ry * 100).toFixed(1) + '%');
+  /* 등기부 장면: 내용이 고정 화면보다 길면 통째로 줄여서 넣는다 */
+  const w = $('#deposit .wrap'), st = w.parentNode; w.style.transform = '';
+  if (!still) { const k = (st.clientHeight - parseFloat(getComputedStyle(st).paddingBottom) - 24) / w.offsetHeight; if (k < 1) w.style.transform = `scale(${Math.max(.7, k).toFixed(3)})`; }
+}
 function rings(p, t) {
   cx.clearRect(0, 0, W, H);
-  const wide = innerWidth >= 860, x = W * (wide ? .74 : .5), y = H * (wide ? .5 : .37);
-  const max = wide ? Math.min(W * .29, H * .5) : Math.min(W * .56, H * .31), r0 = max * .34;
+  const wide = innerWidth >= 860, x = W * (wide ? .74 : .5), y = H * ry;
+  const max = wide ? Math.min(W * .29, H * .5) : Math.min(W * .56, H * ry * .84), r0 = max * .34;
   const g = cx.createRadialGradient(x, y, 0, x, y, max * 1.25);
   g.addColorStop(0, `rgba(255,120,26,${.2 + .24 * p})`); g.addColorStop(1, 'rgba(255,120,26,0)');
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
@@ -713,7 +751,7 @@ function dust(t, h) {
 /* 스크롤에 붙은 움직임 */
 const prog = (e, lead = 0) => { const b = e.getBoundingClientRect(), v = innerHeight; return clamp((v * lead - b.top) / (b.height - v + v * lead)); };
 const cur = { h: 0, y: 0, d: 0, f: 0 }, rows = $$('.row'), vows = $$('.vows p'); let px = 0, py = 0;
-const hero = $('#hero'), heroImg = $('#heroShot img'), dep = $('#deposit'), fill = $('#fill');
+const hero = $('#hero'), heroImg = $('#heroShot img'), dep = $('#deposit'), fill = $('#fill'), vhead = $('#vhead');
 addEventListener('pointermove', e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, { passive: true });
 function frame(now) {
   const t = now / 1000, s = still ? 1 : .13;
@@ -745,14 +783,17 @@ function frame(now) {
 
   /* 약속 넷이 차례로 나오고, 집 하나로 모이고, 그 집이 화면을 채운다 */
   if (!still) {
-    const f = cur.f, g = clamp((f - .46) / .12) ** 2, p0 = clamp((f - .53) / .09);
+    const f = cur.f, g = clamp((f - .5) / .12) ** 2, p0 = clamp((f - .57) / .09);
+    /* 머리말은 장면이 화면에 올라오는 동안 먼저 나와 있다 */
+    vhead.style.setProperty('--a', (ease(clamp(1.5 - fill.getBoundingClientRect().top / (innerHeight * .5))) * (1 - g)).toFixed(3));
     vows.forEach((e, n) => { e.style.setProperty('--a', (ease(clamp((f - .03 - n * .085) / .1)) * (1 - g)).toFixed(3)); e.style.setProperty('--k', ease(clamp((f - .09 - n * .085) / .08)).toFixed(3)); e.style.setProperty('--gy', ((1.5 - n) * g * 1.59).toFixed(3) + 'em'); e.style.setProperty('--gs', (1 - .7 * g).toFixed(3)); });
     fill.style.setProperty('--p', (p0 < 1 ? 1 - (1 - p0) ** 3 + Math.sin(p0 * Math.PI) * .22 : 1).toFixed(3));
-    fill.style.setProperty('--f', (clamp((f - .62) / .34) ** 2.2).toFixed(4));
+    fill.style.setProperty('--f', (clamp((f - .66) / .31) ** 2.2).toFixed(4));
     requestAnimationFrame(frame);
   }
 }
 addEventListener('resize', () => { size(); if (still) frame(0); }); size(); requestAnimationFrame(frame);
+if (document.fonts) document.fonts.ready.then(() => { size(); if (still) frame(0); });
 }
 </script>
 </body>
