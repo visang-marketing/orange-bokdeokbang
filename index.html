@@ -166,6 +166,10 @@ h2{font-size:clamp(2.45rem,10.4vw,4.7rem)}
 .id div{display:grid;grid-template-columns:5em 1fr;gap:12px;padding:13px 0;border-top:1px solid rgba(23,22,26,.17)}
 .id div:last-child{border-bottom:1px solid rgba(23,22,26,.17)}
 .id dt{color:var(--soft)}.id dd{font-weight:700;font-variant-numeric:tabular-nums}
+.shop{display:grid;gap:18px;margin:0}
+.shop figcaption{font-size:clamp(1.2rem,5.1vw,1.32rem);line-height:1.6;color:#2E2A30;max-width:21em;text-wrap:pretty}
+.shop figcaption b{display:block;font-weight:800;font-size:1.12em;letter-spacing:-.01em;color:var(--ink)}
+.shop a{display:block;width:fit-content;margin-top:4px;padding:8px 0;font-weight:700;color:var(--deep);text-underline-offset:5px}
 
 /* 3 보증금 */
 .pin{height:calc(var(--vh)*240)}
@@ -373,8 +377,11 @@ footer .blank{color:var(--peach)}
   .hero .shade{background:linear-gradient(90deg,rgba(14,9,6,.82),rgba(14,9,6,.35) 52%,transparent 78%),linear-gradient(transparent 70%,rgba(14,9,6,.6))}
   .hero .copy{padding-block:44px 130px}.hero h1{max-width:8.6em}
   .hero .shot img{object-position:50% 50%}
-  .family .wrap{grid-template-columns:minmax(0,460px) 1fr;grid-template-areas:"photo lead" "photo who";gap:26px 84px}
+  .family .wrap{grid-template-columns:minmax(0,460px) 1fr;grid-template-areas:"photo lead" "photo who" "shop cap";gap:26px 84px}
   .family .lead{grid-area:lead;align-self:end}.family .photo{grid-area:photo;align-self:center}.family .who{grid-area:who;align-self:start}
+  .family .shop{display:contents}.family .shop .photo{grid-area:shop;align-self:start;aspect-ratio:4/3}.family .shop img{object-position:50% 65%}
+  .family .shop figcaption{grid-area:cap;align-self:center;max-width:none;font-size:1.3rem}
+  .family .shop figcaption b{display:block;font-size:2.1rem;letter-spacing:-.02em;line-height:1.28;margin-bottom:12px}
   .deposit .shade{background:linear-gradient(90deg,rgba(14,9,6,.88),rgba(14,9,6,.12))}
   .deposit .wrap{grid-template-columns:1fr 1.05fr;gap:26px 72px;align-items:center}
   .deposit .stick{padding-bottom:0}
@@ -441,6 +448,10 @@ html:not(.js) .fill{height:auto;padding:90px 0}
         <div><dt>사무소</dt><dd data-info="주소">부산 동래구 반송로 221 (4호선 충렬사역 3번 출구 근처)</dd></div>
       </dl>
     </div>
+    <figure class="shop">
+      <div class="glass photo has up" data-see><div class="sheen"></div><img src="img/shop-v2.jpg" alt="길에서 본 오렌지복덕방 사무실" width="960" height="1280" loading="lazy" decoding="async"></div>
+      <figcaption class="up" data-see style="--d:.2s"><b>직접 오셔도 됩니다.</b> <span data-info="영업시간">매일 09:00~20:00</span> 문을 엽니다. <a href="https://naver.me/FCrtKjYT" target="_blank" rel="noopener">네이버 지도에서 보기</a></figcaption>
+    </figure>
   </div>
 </section>
 
